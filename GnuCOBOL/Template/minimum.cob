@@ -1,6 +1,5 @@
-PROGRAM-ID.    Yo_Dude.
+PROGRAM-ID.    YoDude.
 PROCEDURE DIVISION.
-Display "Hello World!"
+Display "Hello World!".
 STOP RUN.
-
 
