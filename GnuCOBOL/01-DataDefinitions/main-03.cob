@@ -28,10 +28,12 @@ WORKING-STORAGE SECTION.
            88 married                 VALUE 'Y', 'y'.
            88 single                  VALUE 'N', 'n'.
 
-      *> ***** Variable
-      77 LoopCounter        PIC 9999.
+      *> ********** Variable
+      77 X1                 PIC 9999.
+      77 X2                 PIC 9999  VALUE 69.
+      77 A1                 PIC 9999  USAGE IS BINARY.
 
-      *> ***** constant
+      *> ********** constant
       78 Pi                           VALUE 3.14159.
       01 MyBirthYear        CONSTANT  AS    1964.
 
@@ -60,7 +62,7 @@ PROCEDURE DIVISION.
       DISPLAY Employee.
 
       DISPLAY "===================".
-      DISPLAY LoopCounter.
+      DISPLAY X2.
 
       MOVE 'y'               TO Is-Married.
       IF married THEN
