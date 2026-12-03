@@ -10,17 +10,17 @@ ENVIRONMENT DIVISION.
 *> ****************************************************************************
 DATA DIVISION.
 WORKING-STORAGE SECTION.
-*> 1 to 4 digits = 2 bytes (halfword)
-01 WS-SMALL-COUNTER     PIC 9(4) USAGE IS BINARY VALUE 10.
+	*> 1 to 4 digits = 2 bytes (halfword)
+	01 WS-SMALL-COUNTER     PIC 9(4) USAGE IS BINARY VALUE 10.
 
-*> 5 to 9 digits = 4 bytes (fullword), signed
-01 WS-MEDIUM-TOTAL      PIC S9(7) BINARY VALUE -25000.
+	*> 5 to 9 digits = 4 bytes (fullword), signed
+	01 WS-MEDIUM-TOTAL      PIC S9(7) BINARY VALUE -25000.
 
-*> 10 to 18 digits = 8 bytes (doubleword)
-01 WS-LARGE-ID          PIC 9(12) BINARY VALUE 1000000000.
+	*> 10 to 18 digits = 8 bytes (doubleword)
+	01 WS-LARGE-ID          PIC 9(12) BINARY VALUE 1000000000.
 
-*> Shorthand syntax (USAGE IS is optional)
-01 WS-STEP              PIC 9(2) BINARY VALUE 5.
+	*> Shorthand syntax (USAGE IS is optional)
+	01 WS-STEP              PIC 9(2) BINARY VALUE 5.
 
 
 *> ****************************************************************************

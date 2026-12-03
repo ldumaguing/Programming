@@ -44,6 +44,13 @@ WORKING-STORAGE SECTION.
 	*> ********** Constant
 	78 Pi                           VALUE 3.14159.
 	01 MyBirthYear        CONSTANT  AS    1964.
+	
+	*> ********** Float
+	77 F1 USAGE COMP-1.
+	
+	*> ********** Float (double)
+	77 F2 USAGE COMP-2.
+
 
 *> ****************************************************************************
 PROCEDURE DIVISION.
@@ -92,8 +99,29 @@ PROCEDURE DIVISION.
 	MOVE 101 TO A1.
 	DISPLAY A1.
 	
+	DISPLAY "===================".
+	DISPLAY "Byte size of F1: " LENGTH OF F1.
+	DISPLAY "Byte size of F2: " LENGTH OF F2.
 	
 	
-	
-	
+*> ****************************************************************************
+*> Hello World!
+*> 0000/00/00
+*>     0                                                    00000                                                       000000000/00/00 
+*> ===================
+*> 1935/04/07
+*>   428Chambers Street                    New York       NY10009    Fish              Monger                          C003321935/04/07 
+*> ===================
+*> 0069
+*> Is married.
+*> Is single.
+*> ===================
+*> 3.14159
+*> 1964
+*> ===================
+*> 0101
+*> ===================
+*> Byte size of F1: 4
+*> Byte size of F2: 8
+
 	
