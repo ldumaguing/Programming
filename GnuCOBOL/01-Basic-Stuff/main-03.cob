@@ -86,22 +86,3 @@ PROCEDURE DIVISION.
       DISPLAY "===================".
       DISPLAY Pi.
       DISPLAY MyBirthYear.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
