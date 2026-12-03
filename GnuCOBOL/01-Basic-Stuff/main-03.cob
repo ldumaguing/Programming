@@ -40,7 +40,7 @@ WORKING-STORAGE SECTION.
       77 X2                 PIC 9999  VALUE 69.
       77 A1                 PIC 9999  USAGE IS BINARY.
 
-      *> ********** constant
+      *> ********** Constant
       78 Pi                           VALUE 3.14159.
       01 MyBirthYear        CONSTANT  AS    1964.
 
