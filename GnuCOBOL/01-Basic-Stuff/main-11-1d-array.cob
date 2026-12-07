@@ -13,6 +13,7 @@ DATA DIVISION.
 		77 Count-1 PIC 9999 VALUE 0.
 		77 Array-1d OCCURS 10 TIMES USAGE COMP-1. *> An array of 10 floats
 
+
 *> ****************************************************************************
 PROCEDURE DIVISION.
 	DISPLAY "Yo".
