@@ -12,6 +12,7 @@ DATA DIVISION.
 	WORKING-STORAGE SECTION.
 		77 Array-1d OCCURS 10 TIMES INDEXED BY 1d_Index USAGE COMP-1.
 
+	  
 *> ****************************************************************************
 PROCEDURE DIVISION.
 	DISPLAY "Yo".
