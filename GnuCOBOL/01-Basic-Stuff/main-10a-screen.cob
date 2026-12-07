@@ -1,39 +1,45 @@
-       IDENTIFICATION DIVISION.
-       PROGRAM-ID. scr-demo.
+*> ****************************************************************************
+IDENTIFICATION DIVISION.
+PROGRAM-ID. Fooness.
 
-       DATA DIVISION.
-       WORKING-STORAGE SECTION.
-       01  WS-USER-DATA.
-           05  WS-USERNAME     PIC X(16) VALUE SPACES.
-           05  WS-AGE          PIC 99    VALUE ZERO.
-           05  WS-CONFIRM      PIC X     VALUE "N".
 
-       SCREEN SECTION.
-       01  USER-ENTRY-SCREEN
-           BLANK SCREEN.
-           05  LINE 2 COL 10 VALUE "=== USER REGISTRATION ===".
-           05  LINE 4 COL 10 VALUE "Username :".
-           05  LINE 4 COL 22 PIC X(16) TO WS-USERNAME
-               REQUIRED.
-           05  LINE 5 COL 10 VALUE "Age      :".
-           05  LINE 5 COL 22 PIC 99 TO WS-AGE.
-           05  LINE 7 COL 10 VALUE "Save (Y/N)?".
-           05  LINE 7 COL 22 PIC X TO WS-CONFIRM
-               AUTO.
+*> ****************************************************************************
+ENVIRONMENT DIVISION.
 
-       01  SUMMARY-SCREEN.
-           05  LINE 9 COL 10 VALUE "Saved user:".
-           05  LINE 9 COL 22 PIC X(16) FROM WS-USERNAME.
-           05  LINE 9 COL 40 VALUE "Age:".
-           05  LINE 9 COL 45 PIC Z9 FROM WS-AGE.
 
-       PROCEDURE DIVISION.
-       MAIN-PARA.
-           DISPLAY USER-ENTRY-SCREEN
-           ACCEPT USER-ENTRY-SCREEN
+*> ****************************************************************************
+DATA DIVISION.
+	WORKING-STORAGE SECTION.
+		01  WS-USER-DATA.
+			05  WS-USERNAME     PIC X(16) VALUE SPACES.
+			05  WS-AGE          PIC 99    VALUE ZERO.
+			05  WS-CONFIRM      PIC X     VALUE "N".
 
-           IF WS-CONFIRM = "Y" OR WS-CONFIRM = "y"
-               DISPLAY SUMMARY-SCREEN
-           END-IF
+	SCREEN SECTION.
+		01  USER-ENTRY-SCREEN
+			BLANK SCREEN.
+			05  LINE 2 COL 10 VALUE "=== USER REGISTRATION ===".
+			05  LINE 4 COL 10 VALUE "Username :".
+			05  LINE 4 COL 22 PIC X(16) TO WS-USERNAME REQUIRED.
+			05  LINE 5 COL 10 VALUE "Age      :".
+			05  LINE 5 COL 22 PIC 99 TO WS-AGE.
+			05  LINE 7 COL 10 VALUE "Save (Y/N)?".
+			05  LINE 7 COL 22 PIC X TO WS-CONFIRM AUTO.
 
-           STOP RUN.
+		01  SUMMARY-SCREEN.
+			05  LINE 9 COL 10 VALUE "Saved user:".
+			05  LINE 9 COL 22 PIC X(16) FROM WS-USERNAME.
+			05  LINE 9 COL 40 VALUE "Age:".
+			05  LINE 9 COL 45 PIC Z9 FROM WS-AGE.
+
+
+*> ****************************************************************************
+PROCEDURE DIVISION.
+	DISPLAY USER-ENTRY-SCREEN
+	ACCEPT USER-ENTRY-SCREEN
+
+	IF WS-CONFIRM = "Y" OR WS-CONFIRM = "y"
+		DISPLAY SUMMARY-SCREEN
+	END-IF
+
+	STOP RUN.
