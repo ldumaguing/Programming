@@ -38,8 +38,8 @@ PROCEDURE DIVISION.
 	DISPLAY USER-ENTRY-SCREEN.
 	ACCEPT  USER-ENTRY-SCREEN.
 
-	IF WS-CONFIRM = "Y" OR WS-CONFIRM = "y"
-		DISPLAY SUMMARY-SCREEN.
+	*>	IF WS-CONFIRM = "Y" OR WS-CONFIRM = "y"
+	*>		DISPLAY SUMMARY-SCREEN.
 		
 		
 *> ****************************************************************************
