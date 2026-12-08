@@ -12,7 +12,8 @@ DATA DIVISION.
 	WORKING-STORAGE SECTION.
 		77 AAA         USAGE COMP-1 VALUE 123.4.
 		77 BBB         USAGE COMP-1 VALUE 3.14159.
-		77 NumFormat-1 PIC 999.99 VALUE 0.
+
+		77 NumFormat-1 PIC 999.99   VALUE 0.
 		77 NumFormat-2 PIC $ZZZ9.99 VALUE 0.
 		77 NumFormat-3 PIC $(3)9.99 VALUE 0.
 		77 NumFormat-4 PIC $(4)9.99 VALUE 0.
@@ -22,32 +23,36 @@ DATA DIVISION.
 PROCEDURE DIVISION.
 	DISPLAY AAA.
 	DISPLAY BBB.
-	
+
 	DISPLAY "*********************************************************** 1".
-	MOVE AAA TO NumFormat-1.
+	MOVE    AAA TO NumFormat-1.
 	DISPLAY NumFormat-1.
-	MOVE BBB TO NumFormat-1.
+	MOVE    BBB TO NumFormat-1.
 	DISPLAY NumFormat-1.
-	
+
 	DISPLAY "*********************************************************** 2".
-	MOVE AAA TO NumFormat-2.
+	MOVE    AAA TO NumFormat-2.
 	DISPLAY NumFormat-2.
-	MOVE BBB TO NumFormat-2.
+	MOVE    BBB TO NumFormat-2.
 	DISPLAY NumFormat-2.
-	
+
 	DISPLAY "*********************************************************** 3".
-	MOVE AAA TO NumFormat-3.
+	MOVE    AAA TO NumFormat-3.
 	DISPLAY NumFormat-3.
-	MOVE BBB TO NumFormat-3.
+	MOVE    BBB TO NumFormat-3.
 	DISPLAY NumFormat-3.
-	
+
 	DISPLAY "*********************************************************** 4".
-	MOVE AAA TO NumFormat-4.
+	MOVE    AAA TO NumFormat-4.
 	DISPLAY NumFormat-4.
-	MOVE BBB TO NumFormat-4.
+	MOVE    BBB TO NumFormat-4.
 	DISPLAY NumFormat-4.
-	
-	
+
+	DISPLAY "*********************************************************** 5".
+	COMPUTE NumFormat-4 = AAA + 1.01
+	DISPLAY NumFormat-4.
+
+
 *> ****************************************************************************
 *> ****************************************************************************
 *> ****************************************************************************
@@ -65,6 +70,8 @@ PROCEDURE DIVISION.
 *> *********************************************************** 4
 *>  $123.40
 *>    $3.14
+*> *********************************************************** 5
+*> $124.41
 
 
 
