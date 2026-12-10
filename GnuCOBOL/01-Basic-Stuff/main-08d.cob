@@ -34,8 +34,8 @@ PROCEDURE DIVISION.
 	MOVE "And the smile on the face of the tiger." TO THE-MESSAGE.
 	PERFORM ADD-NUMBER-AND-DISPLAY.
 
-	THE-END.
-		STOP RUN.
+	STOP RUN.
+
 
 	*> **********
 	ADD-NUMBER-AND-DISPLAY.
