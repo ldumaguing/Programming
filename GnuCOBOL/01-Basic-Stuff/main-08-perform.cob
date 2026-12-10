@@ -33,6 +33,10 @@ PROCEDURE DIVISION.
 *> ****************************************************************************
 *> Today's message is:
 *> 2) Hello world
+*> 2) Hello world
+*> 2) Hello world
+*> 2) Hello world
+*> 2) Hello world
 *> 1) ending...
 
 
