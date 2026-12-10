@@ -15,7 +15,7 @@ DATA DIVISION.
 PROCEDURE DIVISION.
 	*> "function" calling. LOL.
 	DISPLAY "Today's message is:".
-	PERFORM SAY-HELLO.
+	PERFORM SAY-HELLO 5 TIMES.
 
 	DISPLAY "1) ending...".
 	STOP RUN.
