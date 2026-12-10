@@ -34,6 +34,9 @@ PROCEDURE DIVISION.
 	MOVE "And the smile on the face of the tiger." TO THE-MESSAGE.
 	PERFORM ADD-NUMBER-AND-DISPLAY.
 
+	DISPLAY "***********************".
+	PERFORM PARA-1 THRU PARA-3.
+	
 	STOP RUN.
 
 
@@ -75,6 +78,11 @@ PROCEDURE DIVISION.
 *> 03 They returned from the ride                       
 *> 04 With the lady inside,                             
 *> 05 And the smile on the face of the tiger.           
+*> ***********************
+*> yo
+*> be
+*> 06 And the smile on the face of the tiger.           
+*> see
 
 
 
