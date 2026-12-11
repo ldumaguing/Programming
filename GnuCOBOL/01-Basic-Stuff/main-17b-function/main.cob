@@ -25,7 +25,7 @@ DATA DIVISION.
 PROCEDURE DIVISION.
 	MOVE 90 TO DegreesAmt.
 	DISPLAY "deg: " DegreesAmt.
-	DISPLAY "Rad: " RadiansVar.
+	DISPLAY "rad: " RadiansVar.
 	
 	COMPUTE RadiansVar = DEG2RAD(DegreesAmt).
 	
