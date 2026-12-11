@@ -1,2 +1,2 @@
-cobc -x maincob.cbl subc.c
+cobc --free -x maincob.cbl subc.c
 
