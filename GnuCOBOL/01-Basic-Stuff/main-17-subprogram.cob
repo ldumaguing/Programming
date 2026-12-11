@@ -56,10 +56,8 @@ DATA DIVISION.
 PROCEDURE DIVISION USING fooDeg fooRad.
 	DISPLAY "Converting...".
 	COMPUTE fooRad = (fooDeg * PI)/180.0.
-	MOVE 45 TO fooDeg.
 
-	GOBACK RETURNING fooRad.
-	*> GOBACK RETURNING fooDeg. *> it also returns the Rad value.  Hmm...
+	GOBACK.
 	
 
 END PROGRAM DEG2RAD.

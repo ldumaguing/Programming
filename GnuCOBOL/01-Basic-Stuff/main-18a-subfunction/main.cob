@@ -5,6 +5,9 @@ PROGRAM-ID. Fooness.
 
 *> ****************************************************************************
 ENVIRONMENT DIVISION.
+	CONFIGURATION SECTION.
+		REPOSITORY.
+			FUNCTION DEG2RAD.
 
 
 *> ****************************************************************************
@@ -23,11 +26,10 @@ PROCEDURE DIVISION.
 	DISPLAY "deg: " DegreesAmt.
 	DISPLAY "Rad: " RadiansVar.
 	
-	CALL 'DEG2RAD' USING DegreesAmt RadiansVar.
-	
-	DISPLAY "  rad: " RadiansVar.
+	COMPUTE RadiansVar = DEG2RAD(DegreesAmt).
+		
 	DISPLAY "  deg: " DegreesAmt.
+	DISPLAY "  rad: " RadiansVar.
 
 
 END PROGRAM Fooness.
-
