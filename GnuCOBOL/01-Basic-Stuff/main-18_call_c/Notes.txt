@@ -1,0 +1,2 @@
+cobc -x maincob.cbl subc.c
+
