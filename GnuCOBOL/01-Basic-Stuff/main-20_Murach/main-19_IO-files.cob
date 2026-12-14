@@ -1,19 +1,19 @@
 *> *****************************************************************************
 IDENTIFICATION DIVISION.
-PROGRAM-ID. FILE-IO-DEMO.
+	PROGRAM-ID. FILE-IO-DEMO.
 
 
 *> *****************************************************************************
 ENVIRONMENT DIVISION.
-INPUT-OUTPUT SECTION.
-FILE-CONTROL.
-	SELECT IN-FILE ASSIGN TO "input.txt"
-		ORGANIZATION IS LINE SEQUENTIAL
-		FILE STATUS IS WS-IN-STATUS.
+	INPUT-OUTPUT SECTION.
+	FILE-CONTROL.
+		SELECT IN-FILE ASSIGN TO "input.txt"
+			ORGANIZATION IS LINE SEQUENTIAL
+			FILE STATUS IS WS-IN-STATUS.
 
-	SELECT OUT-FILE ASSIGN TO "output.txt"
-		ORGANIZATION IS LINE SEQUENTIAL
-		FILE STATUS IS WS-OUT-STATUS.
+		SELECT OUT-FILE ASSIGN TO "output.txt"
+			ORGANIZATION IS LINE SEQUENTIAL
+			FILE STATUS IS WS-OUT-STATUS.
 
 
 *> *****************************************************************************
