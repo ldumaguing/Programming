@@ -5,12 +5,12 @@ PROGRAM-ID.     Pretty_Matrix.
 *> *****************************************************************************
 DATA DIVISION.
 LOCAL-STORAGE SECTION.
-01  left-offset PIC 99 USAGE BINARY VALUE 5.
-01  top-offset  PIC 99 USAGE BINARY VALUE 5.
-01  i           PIC 999 USAGE BINARY VALUE 1.
-01  j           PIC 999 USAGE BINARY VALUE 1.
-01  display-entry   PIC -ZZZ9.99.
-01  dummy       PIC X.
+01  left-offset   PIC 99 USAGE BINARY VALUE 5.
+01  top-offset    PIC 99 USAGE BINARY VALUE 5.
+01  i             PIC 999 USAGE BINARY VALUE 1.
+01  j             PIC 999 USAGE BINARY VALUE 1.
+01  display-entry PIC -ZZZ9.99.
+01  dummy         PIC X.
 
 LINKAGE SECTION.
 01  n-rows      PIC 999 VALUE 3.
