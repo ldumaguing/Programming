@@ -30,15 +30,18 @@ PROCEDURE DIVISION.
 	DISPLAY "[+] Enter matrix dimensions"
 	DISPLAY "   Number of rows    = ". ACCEPT n-rows.
 	DISPLAY "   Number of columns = ". ACCEPT n-cols.
+	
+*>    Check if it makes sense to print on terminal
+	IF n-cols > 20 OR n-rows > 20 THEN
+		DISPLAY "[-] Matrix dimensions too large to print."
+		STOP RUN.
 
 *>    Generate random matrix entries.
 	PERFORM TEST AFTER VARYING i FROM 1 BY 1 UNTIL i = n-rows
 		PERFORM TEST AFTER VARYING j FROM 1 BY 1 UNTIL j = n-cols
 			ACCEPT seed FROM TIME
 			COMPUTE matrix-entry(i,j)
-					= 1000 * FUNCTION RANDOM(seed * i * j)
-			END-PERFORM
-	END-PERFORM.
+					= 1000 * FUNCTION RANDOM(seed * i * j).
 
 *>    Raw-display the matrix to remind us how ugly its.
 	DISPLAY "[+] Here is our matrix in raw COBOL display: "
