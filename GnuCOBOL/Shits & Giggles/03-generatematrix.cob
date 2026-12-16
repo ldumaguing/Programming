@@ -30,7 +30,7 @@ PROCEDURE DIVISION.
 	DISPLAY "[+] Enter matrix dimensions"
 	DISPLAY "   Number of rows    = ". ACCEPT n-rows.
 	DISPLAY "   Number of columns = ". ACCEPT n-cols.
-	
+
 *>    Check if it makes sense to print on terminal
 	IF n-cols > 20 OR n-rows > 20 THEN
 		DISPLAY "[-] Matrix dimensions too large to print."
