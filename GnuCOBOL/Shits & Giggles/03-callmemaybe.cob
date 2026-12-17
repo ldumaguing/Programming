@@ -10,8 +10,8 @@ DATA DIVISION.
 
 *> *****************************************************************************
 PROCEDURE DIVISION.
-*>    Test several ways of calling "procedures" given by different
-*>    section or paragraph names
+	*> Test several ways of calling "procedures" given by different
+	*> section or paragraph names
 	DISPLAY "Let's do some 'Procedure' calling...".
 	
 	ACCEPT keystroke.
@@ -27,18 +27,22 @@ PROCEDURE DIVISION.
 	PERFORM Proc-Paragraph-1-1 THROUGH Proc-Paragraph-1-3.
 	
 	ACCEPT keystroke.
-*>    Uncomment to get an error:
-*>    PERFORM Proc-Paragraph-1-1 THROUGH Proc-Paragraph-2-2.
+
+	*> Uncomment to get an error:
+	*> PERFORM Proc-Paragraph-1-1 THROUGH Proc-Paragraph-2-2.
 	PERFORM First-Procedure-Section.
 	
 	ACCEPT keystroke.
 	PERFORM First-Procedure-Section
 		THROUGH Second-Procedure-Section.
 
-*>    Call an external subprogram
-*>    apparently this must be statically linked, otherwise
-*>    it does not work with GnuCOBOL; use command line
-*>        cobc -x -std=ibm 03-callmemaybe.cob 03-subprogram.cob -o 03-callmemaybe
+	*> Call an external subprogram
+	*> apparently this must be statically linked, otherwise
+	*> it does not work with GnuCOBOL; use command line
+	*>     cobc --free -x -std=ibm
+	*>        03-callmemaybe.cob
+	*>        03-subprogram.cob
+	*>        -o foo
 	ACCEPT keystroke.
 	CALL "Sub_Program"
 		ON EXCEPTION DISPLAY "[-] Subprogram not found.".
@@ -46,7 +50,7 @@ PROCEDURE DIVISION.
 	DISPLAY "Enter name for dynamic subprogram call: ".
 	ACCEPT keystroke.
 
-*>    Do we have to "trim" the subprogram's name?
+	*> Do we have to "trim" the subprogram's name?
 	CALL FUNCTION TRIM(keystroke, TRAILING)
 		ON EXCEPTION DISPLAY
 			"[-] Apparently you did not enter a valid "
@@ -54,10 +58,11 @@ PROCEDURE DIVISION.
 	
 	DISPLAY "[MAIN] Procedure calls done.".
 	STOP RUN.
-*>    Comment out the STOP RUN on the previous line to run into
-*>    the "Procedures" in the course of the linear program flow.
-*>     DISPLAY "Let's run the program till the end!".
-*>     ACCEPT keystroke.
+
+	*> Comment out the STOP RUN on the previous line to run into
+	*> the "Procedures" in the course of the linear program flow.
+	*>  DISPLAY "Let's run the program till the end!".
+	*>  ACCEPT keystroke.
 
 	Lonely-Paragraph.
 		DISPLAY "   [§] Executing code in the Lonely Paragraph".
