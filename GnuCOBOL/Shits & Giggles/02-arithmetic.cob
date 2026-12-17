@@ -52,4 +52,5 @@ PROCEDURE DIVISION.
 	MOVE 23 TO w.
 	COMPUTE z = (y - x)**2 / w.              
 	DISPLAY "[A] (y - x)**2 / w = " z.
-
+	
+	STOP RUN.
