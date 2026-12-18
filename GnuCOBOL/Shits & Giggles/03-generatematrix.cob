@@ -45,9 +45,9 @@ PROCEDURE DIVISION.
 				= 1000 * FUNCTION RANDOM(seed * i * j).
 	
 	*> Raw-display the matrix to remind us how ugly its.
-	DISPLAY "[+] Here is our matrix in raw COBOL display: "
-	DISPLAY matrix.
-	ACCEPT dummy.
+	*> DISPLAY "[+] Here is our matrix in raw COBOL display: "
+	*> DISPLAY matrix.
+	*> ACCEPT dummy.
 	
 	*> Call external subprogram to pretty-print the matrix.
 	CALL "Pretty_Matrix" USING
@@ -56,3 +56,4 @@ PROCEDURE DIVISION.
 		BY REFERENCE matrix.
 	
 	DISPLAY "[+] Now, wasn't that a pretty matrix? Goodbye!".
+

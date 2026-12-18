@@ -1,5 +1,6 @@
 IDENTIFICATION DIVISION.
-PROGRAM-ID.     Fibonacci.
+	PROGRAM-ID.     Fibonacci.
+	*> cobc --free -std=ibm -x 03-fibonacci.cob 03-fiborec.cob  -o foo
 
 
 *> *****************************************************************************
@@ -16,5 +17,4 @@ PROCEDURE DIVISION.
 	CALL "Fibo_Rec" USING BY CONTENT n BY REFERENCE fn.
 	
 	DISPLAY "[+] f(" n ") = " fn.
-	
-	STOP RUN.
+
