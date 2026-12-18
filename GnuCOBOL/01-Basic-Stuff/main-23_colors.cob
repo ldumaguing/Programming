@@ -9,8 +9,6 @@ ENVIRONMENT DIVISION.
 
 *> ****************************************************************************
 DATA DIVISION.
-	WORKING-STORAGE SECTION.
-	
 	SCREEN SECTION.
 		01 S-COLORTST-SCR BACKGROUND-COLOR 0 FOREGROUND-COLOR 7 BLANK SCREEN.
 			05 LINE 01.
