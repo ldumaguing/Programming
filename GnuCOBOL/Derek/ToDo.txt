@@ -1,54 +1,5 @@
-coboltut45.cob
 
-COMPILE THIS WITH : cobc -x coboltut45.cob
-EXECUTE : ./coboltut45
 
-       >>SOURCE FORMAT FREE
-IDENTIFICATION DIVISION.
-PROGRAM-ID. coboltut.
-DATA DIVISION.
-WORKING-STORAGE SECTION.
-       01 Num1    PIC 9 VALUE 5.
-       01 Num2    PIC 9 VALUE 4.
-       01 Sum1     PIC 99.
-PROCEDURE DIVISION.
-*> Call the subroutine in the other file and display the result
-CALL 'GETSUM' USING Num1, Num2, Sum1.
-DISPLAY Num1 " + " Num2 " = " Sum1.
-
-STOP RUN.
-
-tutorial5.cob
-
-       >>SOURCE FORMAT FREE
-IDENTIFICATION DIVISION.
-PROGRAM-ID. tutorial5.
-
-DATA DIVISION.
-WORKING-STORAGE SECTION.
-01 Ind    PIC 9(1)    VALUE 0.
-
-PROCEDURE DIVISION.
-WhileLoop.
-*> Works like while loop that executes while the index
-*> is greater than 5
-       PERFORM OutputData WITH TEST AFTER UNTIL Ind > 5
-       *> Jumps to another paragraph
-       GO TO ForLoop.
-
-OutputData.
-       DISPLAY Ind.
-       ADD 1 TO Ind.
-
-*> Perform varying works like a for loop where Ind starts
-*> with a value of 1 defined after FROM and increments by
-*> 1 defined after BY until the condition is met
-ForLoop.
-       PERFORM OutputData2 VARYING Ind FROM 1 BY 1 UNTIL Ind=5
-       STOP RUN.
-
-OutputData2.
-       DISPLAY Ind.
 
 tutorial20.cob
 
@@ -197,64 +148,20 @@ DISPLAY SStr4.
 
 STOP RUN.
 
-tutorial6.cob
 
-       >>SOURCE FORMAT FREE
-IDENTIFICATION DIVISION.
-PROGRAM-ID. tutorial6.
 
-ENVIRONMENT DIVISION.
-INPUT-OUTPUT SECTION.
-*> Connect the name of the customer file name in this
-*> code to a file. Records on separate lines
-FILE-CONTROL.
-       SELECT CustomerFile ASSIGN TO "Customer.dat"
-           ORGANIZATION IS LINE SEQUENTIAL
-           ACCESS IS SEQUENTIAL.
 
-DATA DIVISION.
-*> File section describes data in files
-FILE SECTION.
-*> FD (File Description) describes the file layout
-FD CustomerFile.
-*> Design the customer record
-01 CustomerData.
-       02 IDNum    PIC 9(8).
-       02 CustName.
-           03 FirstName    PIC X(15).
-           03 LastName     PIC X(15).
 
-WORKING-STORAGE SECTION.
-01 WSCustomer.
-       02 WSIDNum    PIC 9(5).
-       02 WSCustName.
-           03 WSFirstName    PIC X(15).
-           03 WSLastName     PIC X(15).
 
-PROCEDURE DIVISION.
-*> COBOL focuses on working with external files or
-*> databases. Here we will work with sequential files
-*> which are files you must work with in order. They
-*> differ from direct access files in that direct access
-*> files have keys associated with data.
-*> Field : Individual piece of information (First Name)
-*> Record : Collection of fields for an individual object
-*> File : Collection of numerous Records 
 
-*> We process a file by loading one record into memory
-*> This is called a Record Buffer
 
-*> Open the file and if it doesn't exist create it
-*> Add data to all fields, write them to the file
-*> and close the file
-OPEN OUTPUT CustomerFile.
-       MOVE 00001 TO IDNum.
-       MOVE 'Doug' TO FirstName.
-       MOVE 'Thomas' TO LastName.
-       WRITE CustomerData
-       END-WRITE.
-    CLOSE CustomerFile.
-STOP RUN.
+
+
+
+
+
+
+
 
 tutorial7.cob
 
@@ -299,6 +206,15 @@ OPEN EXTEND CustomerFile.
     CLOSE CustomerFile.
     *> Enter customers using ascending keys for later example
 STOP RUN.
+
+
+
+
+
+
+
+
+
 
 tutorial8.cob
 
