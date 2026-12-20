@@ -1,0 +1,2 @@
+cobc --free -std=ibm     -x main-00.cob     -o foo
+
