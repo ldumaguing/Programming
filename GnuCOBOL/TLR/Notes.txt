@@ -1,0 +1,8 @@
+.headers on
+.mode csv
+.once output.csv
+SELECT * FROM table_name;
+
+
+select id, file, flag1 from IMG;
+

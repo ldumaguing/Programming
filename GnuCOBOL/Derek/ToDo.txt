@@ -284,6 +284,24 @@ LookUp.
 
 STOP RUN.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 tutorial12.cob
 
        >>SOURCE FORMAT FREE
