@@ -39,7 +39,7 @@ PROCEDURE DIVISION.
 	OPEN I-O IMG_dat.
 
 	PERFORM UNTIL StayOpen = 'N'
-		DISPLAY " "
+		DISPLAY "*******************************************************"
 		DISPLAY "UNIT RECORDS"
 		DISPLAY "1 : Add"
 		DISPLAY "2 : Delete"
@@ -60,18 +60,37 @@ PROCEDURE DIVISION.
 
 	*> **************
 	AddUnit.
+		DISPLAY " ".
+		DISPLAY "Enter ID: " WITH NO ADVANCING.
+		ACCEPT IMGid.
+		
+		DISPLAY "Enter Name : "  WITH NO ADVANCING.
+		ACCEPT IMGname.
+		
+		DISPLAY "Enter Flag1 : " WITH NO ADVANCING.
+		ACCEPT IMGflag1.
+		
+		DISPLAY " ".
 
+		WRITE IMGdata                                                     *> IMGdata to ADD
+			INVALID KEY
+				DISPLAY "-------------------------------------------------------"
+				DISPLAY ">>>>> ID Taken <<<<<".
+			
 	*> **************
 	DeleteUnit.
+		DISPLAY "-------------------------------------------------------".
+		DISPLAY "Enter Unit ID to Delete : " WITH NO ADVANCING.
+		ACCEPT IMGid.
+
+		DELETE IMG_dat                                                    *> IMG_dat to DELETE
+			INVALID KEY DISPLAY "Key Doesn't Exist".
 
 	*> **************
 	UpdateUnit.
-
-	*> **************
-	GetUnit.
 		MOVE 'Y' TO UnitExists.
 		DISPLAY " ".
-		DISPLAY "Enter Unit ID to Find : " WITH NO ADVANCING.
+		DISPLAY "Enter ID to Update : " WITH NO ADVANCING.
 		ACCEPT IMGid.
 
 		READ IMG_dat
@@ -80,6 +99,30 @@ PROCEDURE DIVISION.
 		IF UnitExists='N'
 			DISPLAY "Unit Doesn't Exist"
 		ELSE
+			DISPLAY "Enter the New Unit Name : " WITH NO ADVANCING
+			ACCEPT IMGname
+			DISPLAY "Enter the New Flag1 : " WITH NO ADVANCING
+			ACCEPT IMGflag1.
+
+		REWRITE IMGdata                                                   *> IMGdata to UPDATE
+			INVALID KEY
+				DISPLAY "-------------------------------------------------------"
+				DISPLAY "Unit Not Updated".
+
+	*> **************
+	GetUnit.
+		MOVE 'Y' TO UnitExists.
+		DISPLAY "Enter Unit ID to Find : " WITH NO ADVANCING.
+		ACCEPT IMGid.
+
+		READ IMG_dat                                                      *> IMG_dat to GET
+			INVALID KEY MOVE 'N' TO UnitExists.
+
+		IF UnitExists='N'
+			DISPLAY "-------------------------------------------------------"
+			DISPLAY "Unit Doesn't Exist"
+		ELSE
+			DISPLAY "-------------------------------------------------------"
 			DISPLAY "* ID   : " IMGid
 			DISPLAY "* Unit : " IMGname
 			DISPLAY "* flag1: " IMGflag1.
