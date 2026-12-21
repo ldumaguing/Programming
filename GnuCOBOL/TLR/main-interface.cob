@@ -96,7 +96,7 @@ PROCEDURE DIVISION.
 		READ IMG_dat
 			INVALID KEY MOVE 'N' TO UnitExists.
 
-		IF UnitExists='N'
+		IF UnitExists = 'N'
 			DISPLAY "Unit Doesn't Exist"
 		ELSE
 			DISPLAY "Enter the New Unit Name : " WITH NO ADVANCING
@@ -118,7 +118,7 @@ PROCEDURE DIVISION.
 		READ IMG_dat                                                      *> IMG_dat to GET
 			INVALID KEY MOVE 'N' TO UnitExists.
 
-		IF UnitExists='N'
+		IF UnitExists = 'N'
 			DISPLAY "-------------------------------------------------------"
 			DISPLAY "Unit Doesn't Exist"
 		ELSE
