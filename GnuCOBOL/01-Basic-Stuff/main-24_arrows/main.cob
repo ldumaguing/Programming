@@ -24,7 +24,11 @@ MAIN-LOGIC.
         DISPLAY "Last Key: " AT 0405
         DISPLAY WS-LAST-KEY  AT 0415
 
+<<<<<<< HEAD
         *> ACCEPT WS-DUMMY AT 0101 WITH AUTO-SKIP   *> doesn't work with -std=ibm
+=======
+        *> ACCEPT WS-DUMMY AT 0101 WITH AUTO-SKIP
+>>>>>>> 65c8562300043b48ac4c3c946fcb8de966a7c341
         ACCEPT WS-DUMMY AT 0101 WITH AUTO
 
         EVALUATE WS-CRT-STATUS
@@ -38,8 +42,11 @@ MAIN-LOGIC.
                 MOVE "Right Arrow (2010)" TO WS-LAST-KEY
             WHEN COB-SCR-ESC
                 MOVE "Escape (2005)"      TO WS-LAST-KEY
+<<<<<<< HEAD
             WHEN COB-SCR-F3
                 MOVE "F3"                 TO WS-LAST-KEY
+=======
+>>>>>>> 65c8562300043b48ac4c3c946fcb8de966a7c341
             WHEN OTHER
                 MOVE "Other Key"          TO WS-LAST-KEY
         END-EVALUATE
