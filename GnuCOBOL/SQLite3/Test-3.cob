@@ -83,7 +83,8 @@ PROCEDURE DIVISION.
 		GOBACK.
 	
 	PERFORM add-records-to-table.                                        *> calling a function
-	
+
+	*> ********** showing the table it created from the function
 	MOVE DBCOMPILE(db-object, select-from-foo) TO sql-object.            *> create sql-object (select)
 	
 	if DBSTATUS <> ZERO THEN
