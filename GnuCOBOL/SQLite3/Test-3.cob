@@ -239,3 +239,16 @@ PROCEDURE DIVISION.
 		MOVE DBEXECUTE(sql-object) TO db-status.                          *> execute object
                                                                         *> and move to next row
 
+*> *****************************************************************************
+*> *****************************************************************************
+*> *****************************************************************************
+*> integer   real      Text                                                       
+*>  -------   -------   -----------------------------------------------------------
+*>   -12345   -12.345   1st line, numbers should be -12345 and -12.345             
+*>        2     2.990   2nd line, numbers should be 2 and 2.99                     
+*>       -3    -3.990   3rd line, numbers should be -3 and -3.99                   
+*>        4     4.990   4th line, numbers should be 4 and 4.99                     
+ 
+*> -- End of Report --
+
+	  
