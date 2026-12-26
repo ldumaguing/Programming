@@ -1,5 +1,3 @@
-      *AAAAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-                                                              
        Function DBSTATUS                                       
        Function DBOPEN                                         
        Function DBCLOSE                                        
