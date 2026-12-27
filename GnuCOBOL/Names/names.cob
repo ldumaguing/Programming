@@ -1,5 +1,4 @@
       *AAAAbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      * ****************************************************************
        IDENTIFICATION DIVISION.
        PROGRAM-ID.  Fooness.
 
