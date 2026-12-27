@@ -16,7 +16,13 @@
            ORGANIZATION IS LINE SEQUENTIAL
            FILE STATUS IS ws-file-status.
 
+           SELECT surname-file ASSIGN TO "surname.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS ws-file-status.
 
+           SELECT out-file ASSIGN TO "NAME.DAT"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS WS-OUT-STATUS.
 
 
       * ****************************************************************
@@ -30,10 +36,19 @@
        01 female-record.
        05 female-name PIC X(20).
 
+       FD surname-file.
+       01 surname-record.
+       05 surname-name PIC X(20).
+
+       FD out-file.
+       01 out-record.
+       05 out-name PIC X(20).
+
        WORKING-STORAGE SECTION.
-       01 ws-printout      PIC X(20).
-       01 ws-file-status   PIC X(02) VALUE SPACES.
-       01 ws-eof-flag      PIC X(01) VALUE "N".
+       01 ws-printout    PIC X(20).
+       01 ws-file-status PIC X(02) VALUE SPACES.
+       01 ws-eof-flag    PIC X(01) VALUE "N".
+       01 ws-out-status  PIC X(02).
 
        88 eof-reached VALUE "Y".
 
@@ -41,7 +56,13 @@
       * ****************************************************************
        PROCEDURE DIVISION.
       *
-           OPEN INPUT female-file
+           OPEN OUTPUT out-file
+           IF ws-out-status NOT = "00"
+           DISPLAY "Error opening output file: " ws-out-status
+           CLOSE out-file
+           GOBACK.
+      *
+           OPEN INPUT female-file                                       * female
            IF ws-file-status NOT = "00"
            DISPLAY "Error opening input file: " ws-file-status
            GOBACK.
@@ -52,13 +73,17 @@
            SET eof-reached TO TRUE
            NOT AT END
            MOVE female-name TO ws-printout
-           DISPLAY ws-printout.
+           DISPLAY ws-printout
+           MOVE female-name TO out-name
+           WRITE out-record.
 
            CLOSE female-file.
       *
            MOVE "N" TO ws-eof-flag.
-
-           OPEN INPUT male-file
+           MOVE SPACES TO ws-out-status.
+           
+      *
+           OPEN INPUT male-file                                         * male
            IF ws-file-status NOT = "00"
            DISPLAY "Error opening input file: " ws-file-status
            GOBACK.
@@ -69,11 +94,33 @@
            SET eof-reached TO TRUE
            NOT AT END
            MOVE male-name TO ws-printout
-           DISPLAY ws-printout.
+           DISPLAY ws-printout
+           MOVE male-name TO out-name
+           WRITE out-record.
 
            CLOSE male-file.
+      *
+           MOVE "N" TO ws-eof-flag.
+           MOVE SPACES TO ws-out-status.
+      *
+           OPEN INPUT surname-file                                      * surname
+           IF ws-file-status NOT = "00"
+           DISPLAY "Error opening input file: " ws-file-status
+           GOBACK.
 
+           PERFORM UNTIL eof-reached
+           READ surname-file
+           AT END
+           SET eof-reached TO TRUE
+           NOT AT END
+           MOVE surname-name TO ws-printout
+           DISPLAY ws-printout
+           MOVE surname-name TO out-name
+           WRITE out-record.
 
+           CLOSE surname-file.
+
+           CLOSE out-file.
 
 
 
