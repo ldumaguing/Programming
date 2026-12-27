@@ -42,13 +42,16 @@
 
        FD out-file.
        01 out-record.
-       05 out-name PIC X(20).
+       05 out-id     PIC 9(6).
+       05 out-gender PIC X.
+       05 out-name   PIC X(20).
 
        WORKING-STORAGE SECTION.
-       01 ws-printout    PIC X(20).
-       01 ws-file-status PIC X(02) VALUE SPACES.
-       01 ws-eof-flag    PIC X(01) VALUE "N".
-       01 ws-out-status  PIC X(02).
+       77 ws-counter4id  PIC 9(6) VALUE 0.
+       77 ws-printout    PIC X(20).
+       77 ws-file-status PIC X(02) VALUE SPACES.
+       77 ws-eof-flag    PIC X(01) VALUE "N".
+       77 ws-out-status  PIC X(02).
 
        88 eof-reached VALUE "Y".
 
@@ -68,13 +71,15 @@
            GOBACK.
 
            PERFORM UNTIL eof-reached
+           COMPUTE ws-counter4id = ws-counter4id + 1
            READ female-file
            AT END
            SET eof-reached TO TRUE
            NOT AT END
            MOVE female-name TO ws-printout
-           DISPLAY ws-printout
            MOVE female-name TO out-name
+           MOVE ws-counter4id TO out-id
+           MOVE "F" TO out-gender
            WRITE out-record.
 
            CLOSE female-file.
@@ -87,13 +92,15 @@
            GOBACK.
 
            PERFORM UNTIL eof-reached
+           COMPUTE ws-counter4id = ws-counter4id + 1
            READ male-file
            AT END
            SET eof-reached TO TRUE
            NOT AT END
            MOVE male-name TO ws-printout
-           DISPLAY ws-printout
            MOVE male-name TO out-name
+           MOVE ws-counter4id TO out-id
+           MOVE "M" TO out-gender
            WRITE out-record.
 
            CLOSE male-file.
@@ -106,13 +113,15 @@
            GOBACK.
 
            PERFORM UNTIL eof-reached
+           COMPUTE ws-counter4id = ws-counter4id + 1
            READ surname-file
            AT END
            SET eof-reached TO TRUE
            NOT AT END
            MOVE surname-name TO ws-printout
-           DISPLAY ws-printout
            MOVE surname-name TO out-name
+           MOVE ws-counter4id TO out-id
+           MOVE "-" TO out-gender
            WRITE out-record.
 
            CLOSE surname-file.
