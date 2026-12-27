@@ -47,17 +47,20 @@
        05 out-name   PIC X(20).
 
        WORKING-STORAGE SECTION.
-       77 ws-counter4id  PIC 9(6) VALUE 0.
        77 ws-printout    PIC X(20).
        77 ws-file-status PIC X(02) VALUE SPACES.
        77 ws-eof-flag    PIC X(01) VALUE "N".
        77 ws-out-status  PIC X(02).
+       77 ws-counter4id  PIC 9(6) VALUE 0.
 
-       88 eof-reached VALUE "Y".
+       01 ws-eof-reach PIC X.
+       88 eof-reached    VALUE "a".
+       88 eof-still-more VALUE "b".
 
 
       * ****************************************************************
        PROCEDURE DIVISION.
+           SET eof-still-more TO TRUE.
       *
            OPEN OUTPUT out-file
            IF ws-out-status NOT = "00"
@@ -76,14 +79,15 @@
            AT END
            SET eof-reached TO TRUE
            NOT AT END
-           MOVE female-name TO ws-printout
-           MOVE female-name TO out-name
+           MOVE female-name   TO ws-printout
+           MOVE female-name   TO out-name
            MOVE ws-counter4id TO out-id
-           MOVE "F" TO out-gender
+           MOVE "F"           TO out-gender
            WRITE out-record.
 
            CLOSE female-file.
       *
+           SET eof-still-more TO TRUE.
            MOVE SPACES TO ws-out-status.
       *
            OPEN INPUT male-file                                         * male
@@ -97,14 +101,15 @@
            AT END
            SET eof-reached TO TRUE
            NOT AT END
-           MOVE male-name TO ws-printout
-           MOVE male-name TO out-name
+           MOVE male-name     TO ws-printout
+           MOVE male-name     TO out-name
            MOVE ws-counter4id TO out-id
-           MOVE "M" TO out-gender
+           MOVE "M"           TO out-gender
            WRITE out-record.
 
            CLOSE male-file.
       *
+           SET eof-still-more TO TRUE.
            MOVE SPACES TO ws-out-status.
       *
            OPEN INPUT surname-file                                      * surname
@@ -118,17 +123,13 @@
            AT END
            SET eof-reached TO TRUE
            NOT AT END
-           MOVE surname-name TO ws-printout
-           MOVE surname-name TO out-name
+           MOVE surname-name  TO ws-printout
+           MOVE surname-name  TO out-name
            MOVE ws-counter4id TO out-id
-           MOVE "-" TO out-gender
+           MOVE "-"           TO out-gender
            WRITE out-record.
 
            CLOSE surname-file.
 
            CLOSE out-file.
-
-
-
-
 
