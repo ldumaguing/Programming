@@ -61,7 +61,7 @@
       * ****************************************************************
        PROCEDURE DIVISION.
            SET eof-still-more TO TRUE.
-      *
+      * ----------
            OPEN OUTPUT out-file
            IF ws-out-status NOT = "00"
            DISPLAY "Error opening output file: " ws-out-status
@@ -89,7 +89,7 @@
       *
            SET eof-still-more TO TRUE.
            MOVE SPACES TO ws-out-status.
-      *
+      * ----------
            OPEN INPUT male-file                                         * male
            IF ws-file-status NOT = "00"
            DISPLAY "Error opening input file: " ws-file-status
@@ -111,7 +111,7 @@
       *
            SET eof-still-more TO TRUE.
            MOVE SPACES TO ws-out-status.
-      *
+      * ----------
            OPEN INPUT surname-file                                      * surname
            IF ws-file-status NOT = "00"
            DISPLAY "Error opening input file: " ws-file-status
