@@ -79,9 +79,7 @@
 
            CLOSE female-file.
       *
-           MOVE "N" TO ws-eof-flag.
            MOVE SPACES TO ws-out-status.
-           
       *
            OPEN INPUT male-file                                         * male
            IF ws-file-status NOT = "00"
@@ -100,7 +98,6 @@
 
            CLOSE male-file.
       *
-           MOVE "N" TO ws-eof-flag.
            MOVE SPACES TO ws-out-status.
       *
            OPEN INPUT surname-file                                      * surname
