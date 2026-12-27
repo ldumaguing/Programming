@@ -14,7 +14,7 @@
 
            SELECT female-file ASSIGN TO "female.txt"
            ORGANIZATION IS LINE SEQUENTIAL
-           FILE STATUS IS ws-file-status-f.
+           FILE STATUS IS ws-file-status.
 
 
 
@@ -33,25 +33,23 @@
        WORKING-STORAGE SECTION.
        01 ws-printout      PIC X(20).
        01 ws-file-status   PIC X(02) VALUE SPACES.
-       01 ws-file-status-f PIC X(02) VALUE SPACES.
        01 ws-eof-flag      PIC X(01) VALUE "N".
 
-       88 eof-reached-m VALUE "Y".
-       88 eof-reached-f VALUE "Y".
+       88 eof-reached VALUE "Y".
 
 
       * ****************************************************************
        PROCEDURE DIVISION.
       *
            OPEN INPUT female-file
-           IF ws-file-status-f NOT = "00"
-           DISPLAY "Error opening input file: " ws-file-status-f
+           IF ws-file-status NOT = "00"
+           DISPLAY "Error opening input file: " ws-file-status
            GOBACK.
 
-           PERFORM UNTIL eof-reached-f
+           PERFORM UNTIL eof-reached
            READ female-file
            AT END
-           SET eof-reached-f TO TRUE
+           SET eof-reached TO TRUE
            NOT AT END
            MOVE female-name TO ws-printout
            DISPLAY ws-printout.
@@ -59,15 +57,16 @@
            CLOSE female-file.
       *
            MOVE "N" TO ws-eof-flag.
+
            OPEN INPUT male-file
            IF ws-file-status NOT = "00"
            DISPLAY "Error opening input file: " ws-file-status
            GOBACK.
 
-           PERFORM UNTIL eof-reached-m
+           PERFORM UNTIL eof-reached
            READ male-file
            AT END
-           SET eof-reached-m TO TRUE
+           SET eof-reached TO TRUE
            NOT AT END
            MOVE male-name TO ws-printout
            DISPLAY ws-printout.
