@@ -1,0 +1,341 @@
+hp0.fios-router.home
+
+
+
+pkg install openldap27-server openldap27-client
+===============================================
+=====
+Message from openldap27-client-2.7.1_1:
+
+--
+The OpenLDAP client package has been successfully installed.
+
+Edit
+  /usr/local/etc/openldap/ldap.conf
+to change the system-wide client defaults.
+
+Try `man ldap.conf' and visit the OpenLDAP FAQ-O-Matic at
+  http://www.OpenLDAP.org/faq/index.cgi?file=3
+for more information.
+
+=====
+Message from openldap27-server-2.7.1_1:
+
+--
+The OpenLDAP server package has been successfully installed.
+
+In order to run the LDAP server, you need to edit
+  /usr/local/etc/openldap/slapd.conf
+to suit your needs and add the following lines to /etc/rc.conf:
+  slapd_enable="YES"
+  slapd_flags='-h "ldapi://%2fvar%2frun%2fopenldap%2fldapi/ ldap://0.0.0.0/"'
+  slapd_sockets="/var/run/openldap/ldapi"
+
+Then start the server with
+  /usr/local/etc/rc.d/slapd start
+or reboot.
+
+Try `man slapd' and the online manual at
+  http://www.OpenLDAP.org/doc/
+for more information.
+
+slapd runs under a non-privileged user id (by default `ldap'),
+see /usr/local/etc/rc.d/slapd for more information.
+
+PLEASE NOTE:
+
+Upgrading from openldap27-server 2.6 to 2.7 requires a full dump
+and reimport of database.
+
+Automatic data dumps are saved at /var/backups/openldap when shutting down slapd.
+
+Please refer to the OpenLDAP Software documentation at
+  http://www.OpenLDAP.org/doc/
+for additional upgrade instructions.
+
+
+
+mkdir /usr/local/etc/openldap/private
+
+
+
+cd /usr/local/etc/openldap/private
+openssl req -days 365 -nodes -new -x509 -keyout ca.key -out ../ca.crt
+   > Country Name (2 letter code) [AU]:US
+   > State or Province Name (full name) [Some-State]:New York
+   > Locality Name (eg, city) []:Brooklyn
+   > Organization Name (eg, company) [Internet Widgits Pty Ltd]:MyHouse
+   > Organizational Unit Name (eg, section) []:MyRoom
+   > Common Name (e.g. server FQDN or YOUR name) []:Larry Dee
+   > Email Address []:redner@aol.com
+
+
+
+openssl req -days 365 -nodes -new -keyout server.key -out server.csr
+   > Country Name (2 letter code) [AU]:US
+   > State or Province Name (full name) [Some-State]:New York
+   > Locality Name (eg, city) []:Brooklyn
+   > Organization Name (eg, company) [Internet Widgits Pty Ltd]:MyHouse
+   > Organizational Unit Name (eg, section) []:MyRoom
+   > Common Name (e.g. server FQDN or YOUR name) []:Larry Dee
+   > Email Address []:redner@aol.com
+   > 
+   > Please enter the following 'extra' attributes
+   > to be sent with your certificate request
+   > A challenge password []:Molly Malone
+   > An optional company name []:MnM
+
+
+
+openssl x509 -req -days 365 -in server.csr -out ../server.crt -CA ../ca.crt -CAkey ca.key -CAcreateserial
+   > Certificate request self-signature ok
+   > subject=C=US, ST=New York, L=Brooklyn, O=MyHouse, OU=MyRoom, CN=Larry Dee, emailAddress=redner@aol.com
+
+
+
+openssl x509 -req -days 3650 -in client.csr -out ../client.crt -CA ../ca.crt -CAkey ca.key
+   > Can't open "client.csr" for reading, No such file or directory
+   > 109005D8F6420000:error:80000002:system library:BIO_new_file:No such file or directory:/usr/src/crypto/openssl/crypto/bio/bss_file.c:67:calling fopen(client.csr, rb)
+   > 109005D8F6420000:error:10000080:BIO routines:BIO_new_file:no such file:/usr/src/crypto/openssl/crypto/bio/bss_file.c:75:
+   > error: unable to load certificate request input from file 'client.csr'
+
+
+
+cd /usr/local/etc/openldap
+nvim slapd.ldif
+   > :%s/dc=my-domain,dc=com/dc=fios-router,dc=home/g
+
+
+
+
+
+
+
+
+mkdir /usr/local/etc/openldap/slapd.d/
+
+
+/usr/local/sbin/slapadd -n0 -F /usr/local/etc/openldap/slapd.d/ -l /usr/local/etc/openldap/slapd.ldif
+
+
+
+/usr/local/libexec/slapd -F /usr/local/etc/openldap/slapd.d/
+
+
+
+cd /usr/local/etc/openldap
+openssl rehash .
+openssl verify -verbose -CApath . server.crt
+   > server.crt: OK
+
+
+
+
+nvim /etc/rc.conf
+   > slapd_enable="YES"
+   > slapd_flags='-h "ldapi://%2fvar%2frun%2fopenldap%2fldapi/ ldap://0.0.0.0/"'
+   > slapd_sockets="/var/run/openldap/ldapi"
+   > slapd_cn_config="YES"
+
+
+
+
+
+
+
+
+*******************************************************************************
+*******************************************************************************
+*******************************************************************************
+sysrc slapd_enable="YES"
+sysrc slapd_flags='-h "ldapi:/// ldap:/// ldaps:///"'
+
+slappasswd
+   fish123fish123
+   {SSHA}tCib6YK0LdF9Zkeza7IOAyRB+fBWS58c
+
+mkdir -p /var/db/openldap-data
+chown ldap:ldap /var/db/openldap-data
+
+/usr/local/var/openldap-data
+
+
+mkdir -p /usr/local/etc/openldap/certs
+cd /usr/local/etc/openldap/certs
+
+openssl req -new -x509 -nodes -days 3650 \
+    -keyout server.key -out server.crt \
+    -subj "/CN=ldap.fios-router.home"
+
+cp server.crt ca.crt
+chown ldap:ldap server.key server.crt ca.crt
+chmod 400 server.key
+
+
+slaptest -f /usr/local/etc/openldap/slapd.conf
+service slapd start
+
+ slapadd -n 0 -F /usr/local/etc/slapd.d -l /usr/local/etc/openldap/slapd.ldif
+ldapsearch -x -b 'dc=fios-router,dc=home' '(objectclass=*)'
+
+
+
+
+
+mdb_db_open: database   cannot be opened: No such file or directory 
+
+
+/usr/local/etc/openldap/slapd.ldif
+
+
+ ldapsearch -x -H ldap://localhost -b "" -s base "(objectclass=*)"
+ldapsearch -x -H ldap://hp0.fios-router.home -b "" -s base "(objectclass=*)"
+
+
+192.168.1.98
+
+
+
+dc=fios-router,dc=home
+
+******************************
+dn: dc=fios-router,dc=home
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: MyHome Organization
+dc: MyHome
+
+dn: ou=People,dc=fios-router,dc=home
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Groups,dc=fios-router,dc=home
+objectClass: organizationalUnit
+ou: Groups
+
+
+
+
+
+
+
+
+slapadd -b "dc=fios-router,dc=home" -l /usr/local/etc/openldap/slapd.ldif
+
+
+
+***************************************************************************
+ cat /usr/local/etc/openldap/slapd.ldif
+#
+# See slapd-config(5) for details on configuration options.
+# This file should NOT be world readable.
+#
+dn: cn=config
+objectClass: olcGlobal
+cn: config
+#
+#
+# Define global ACLs to disable default read access.
+#
+olcArgsFile: /var/run/openldap/slapd.args
+olcPidFile: /var/run/openldap/slapd.pid
+#
+# Do not enable referrals until AFTER you have a working directory
+# service AND an understanding of referrals.
+#olcReferral:   ldap://root.openldap.org
+#
+# Sample security restrictions
+#       Require integrity protection (prevent hijacking)
+#       Require 112-bit (3DES or better) encryption for updates
+#       Require 64-bit encryption for simple bind
+#olcSecurity: ssf=1 update_ssf=112 simple_bind=64
+
+
+#
+# Load dynamic backend modules:
+#
+dn: cn=module,cn=config
+objectClass: olcModuleList
+cn: module
+olcModulepath:  /usr/local/libexec/openldap
+olcModuleload:  back_mdb.la
+#olcModuleload: back_ldap.la
+#olcModuleload: back_passwd.la
+
+dn: cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: schema
+
+include: file:///usr/local/etc/openldap/schema/core.ldif
+
+# Frontend settings
+#
+dn: olcDatabase=frontend,cn=config
+objectClass: olcDatabaseConfig
+objectClass: olcFrontendConfig
+olcDatabase: frontend
+#
+# Sample global access control policy:
+#       Root DSE: allow anyone to read it
+#       Subschema (sub)entry DSE: allow anyone to read it
+#       Other DSEs:
+#               Allow self write access
+#               Allow authenticated users read access
+#               Allow anonymous users to authenticate
+#
+#olcAccess: to dn.base="" by * read
+#olcAccess: to dn.base="cn=Subschema" by * read
+#olcAccess: to *
+#       by self write
+#       by users read
+#       by anonymous auth
+#
+# if no access controls are present, the default policy
+# allows anyone and everyone to read anything but restricts
+# updates to rootdn.  (e.g., "access to * by * read")
+#
+# rootdn can always read and write EVERYTHING!
+#
+
+
+#######################################################################
+# LMDB database definitions
+#######################################################################
+#
+dn: olcDatabase=mdb,cn=config
+objectClass: olcDatabaseConfig
+objectClass: olcMdbConfig
+olcDatabase: mdb
+olcDbMaxSize: 1073741824
+olcSuffix: dc=fios-router,dc=home
+olcRootDN: cn=Manager,dc=fios-router,dc=home
+# Cleartext passwords, especially for the rootdn, should
+# be avoided.  See slappasswd(8) and slapd-config(5) for details.
+# Use of strong authentication encouraged.
+olcRootPW: secret
+# The database directory MUST exist prior to running slapd AND 
+# should only be accessible by the slapd and slap tools.
+# Mode 700 recommended.
+# olcDbDirectory:       /var/db/openldap-data
+olcDbDirectory: /usr/local/var/openldap-data
+# Indices to maintain
+olcDbIndex: objectClass eq
+
+dn: olcDatabase=monitor,cn=config
+objectClass: olcDatabaseConfig
+olcDatabase: monitor
+olcRootDN: cn=config
+olcMonitoring: FALSE
+
+
+
+
+
+
+
+
+
+
+
+
