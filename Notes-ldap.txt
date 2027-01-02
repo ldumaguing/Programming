@@ -1,6 +1,47 @@
 hp0.fios-router.home
 
 
+In order to run the LDAP server, you need to edit
+  /usr/local/etc/openldap/slapd.conf
+to suit your needs and add the following lines to /etc/rc.conf:
+  slapd_cn_config="YES"  <---- using new ritual.  the new ritual uses "slapd.ldif"
+  slapd_flags='-h "ldapi://%2fvar%2frun%2fopenldap%2fldapi/ ldap://0.0.0.0/"'
+  slapd_sockets="/var/run/openldap/ldapi"
+
+
+mkdir /usr/local/etc/openldap/slapd.d/
+slapadd -n0 -F /usr/local/etc/openldap/slapd.d/ -l /usr/local/etc/openldap/slapd.ldif
+service slapd start
+
+ldapsearch -x -H ldap://hp0 -b "" -s base "(objectclass=*)"
+
+****************************************************************************************
+
+
+
+/var/db/openldap-data
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pkg install openldap27-server openldap27-client
 ===============================================
@@ -136,6 +177,30 @@ nvim /etc/rc.conf
    > slapd_flags='-h "ldapi://%2fvar%2frun%2fopenldap%2fldapi/ ldap://0.0.0.0/"'
    > slapd_sockets="/var/run/openldap/ldapi"
    > slapd_cn_config="YES"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+mkdir -p /usr/local/var/openldap-data
+
+
 
 
 
